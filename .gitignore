@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Experiment outputs, caches, and checkpoints
+runs/
+outputs/
+logs/
+*.log
+*.pid
+*.npz
+*.mp4
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+hf_home/
+hf_modules/
+isaac_cache/
+models_3d/
+checkpoints/
+.env
+.env.*

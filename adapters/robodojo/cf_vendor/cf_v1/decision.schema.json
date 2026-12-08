@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemGuide cf_v1 agent decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intervene", "reason", "phase", "target", "suggestion", "mode", "strength", "expected_effect", "recheck_condition"],
+  "properties": {
+    "intervene": {"type": "boolean"},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 500},
+    "phase": {"enum": ["unknown", "approach", "grasp", "transport", "place", "done"]},
+    "target": {"type": "object", "additionalProperties": false, "required": ["object_id", "part", "evidence"], "properties": {"object_id": {"type": ["string", "integer", "null"]}, "part": {"type": "string", "minLength": 1, "maxLength": 100}, "evidence": {"type": "string", "minLength": 1, "maxLength": 500}}},
+    "suggestion": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["type", "frame", "units", "values"], "properties": {"type": {"enum": ["point", "direction", "waypoints"]}, "frame": {"type": "string", "minLength": 1}, "units": {"enum": ["m", "unitless"]}, "values": {"type": "array"}}}]},
+    "mode": {"enum": ["G1", "G2", "none"]}, "strength": {"enum": ["off", "low", "med", "high"]},
+    "expected_effect": {"type": "string", "minLength": 1, "maxLength": 500}, "recheck_condition": {"type": "string", "minLength": 1, "maxLength": 500}
+  }
+}
